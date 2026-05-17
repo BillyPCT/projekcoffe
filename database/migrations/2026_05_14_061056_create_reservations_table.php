@@ -15,7 +15,7 @@ return new class extends Migration
             $table->time('reservation_time');
             $table->integer('guests');
             $table->string('payment_proof')->nullable();
-            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'rejected', 'completed'])->default('pending');
             $table->timestamps();
         });
     }

@@ -898,34 +898,49 @@
 <body>
 
     {{-- ═══════════════════ NAVBAR ═══════════════════ --}}
-    <nav id="mainNav">
-        <a href="{{ route('home') }}" class="nav-logo">
-            @if(file_exists(public_path('images/logo.jpeg')))
-                <img src="{{ asset('images/logo.jpeg') }}" alt="PLANOVA Logo">
-            @endif
-            <span class="nav-logo-text">PLANO<span>VA</span></span>
-        </a>
+<nav id="mainNav">
+    <a href="{{ route('home') }}" class="nav-logo">
+        @if(file_exists(public_path('images/logo.jpeg')))
+            <img src="{{ asset('images/logo.jpeg') }}" alt="PLANOVA Logo">
+        @endif
+        <span class="nav-logo-text">PLANO<span>VA</span></span>
+    </a>
 
-        <ul class="nav-links">
-            <li><a href="#cafes" class="{{ request()->is('/') ? 'active' : '' }}">Cafe Kami</a></li>
-            <li><a href="#tentang">Tentang</a></li>
-            <li><a href="#kontak">Kontak</a></li>
-            @auth
+    <ul class="nav-links">
+        <li><a href="#cafes" class="{{ request()->is('/') ? 'active' : '' }}">Cafe Kami</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/kontak">Kontak</a></li>
+
+        @auth
+            {{-- ✅ JIKA ADMIN --}}
+            @if(auth()->user()->role === 'admin')
+                <li>
+                    <a href="{{ route('admin.dashboard') }}" class="nav-cta">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+            @else
+                {{-- ✅ USER BIASA --}}
                 <li><a href="{{ route('reservations.index') }}">Riwayat</a></li>
-            @endauth
-            <li>
-                @auth
-                    <a href="{{ route('reservations.create') }}" class="nav-cta">Reservasi</a>
-                @else
-                    <a href="{{ route('login') }}" class="nav-cta">Masuk</a>
-                @endauth
-            </li>
-        </ul>
 
-        <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleMobileMenu()">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
+                <li>
+                    <a href="{{ route('reservations.create') }}" class="nav-cta">
+                        Reservasi
+                    </a>
+                </li>
+            @endif
+        @else
+            {{-- ❌ BELUM LOGIN --}}
+            <li>
+                <a href="{{ route('login') }}" class="nav-cta">Masuk</a>
+            </li>
+        @endauth
+    </ul>
+
+    <button class="nav-toggle" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
 
     {{-- ═══════════════════ HERO SECTION ═══════════════════ --}}
     <section class="hero">

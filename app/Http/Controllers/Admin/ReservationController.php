@@ -34,12 +34,26 @@ class ReservationController extends Controller
 
     public function updateStatus(Request $request, Reservation $reservation)
     {
-        $request->validate([
-            'status' => 'required|in:approved,rejected'
-        ]);
+       $request->validate([
+    'status' => 'required|in:pending,approved,rejected,completed'
+]);
         
         $reservation->update(['status' => $request->status]);
         
         return back()->with('success', "Status reservasi #{$reservation->id} berhasil di-{$request->status}!");
     }
+    public function show($id)
+{
+    $reservation = \App\Models\Reservation::with([
+        'user',
+        'cafe',
+        'cafe.menus'
+    ])->findOrFail($id);
+
+    // Decode menu
+    $selectedMenuIds = json_decode($reservation->selected_menus ?? '[]', true);
+    $selectedMenus = $reservation->cafe->menus->whereIn('id', $selectedMenuIds);
+
+    return view('admin.reservations.show', compact('reservation', 'selectedMenus'));
+}
 }

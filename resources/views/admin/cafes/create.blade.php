@@ -398,9 +398,9 @@
             <a href="{{ route('admin.cafes.index') }}" class="nav-item active">
                 <i class="fas fa-store"></i> Kelola Café
             </a>
-            <a href="{{ route('admin.menus.index') }}" class="nav-item">
+            {{-- <a href="{{ route('admin.menus.index') }}" class="nav-item">
                 <i class="fas fa-utensils"></i> Kelola Menu
-            </a>
+            </a> --}}
             <a href="{{ route('admin.reservations.index') }}" class="nav-item">
                 <i class="fas fa-calendar-check"></i> Reservasi
                 @php $pending = \App\Models\Reservation::where('status','pending')->count(); @endphp

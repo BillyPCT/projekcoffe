@@ -15,4 +15,10 @@ class HomeController extends Controller
             ? redirect()->route('admin.dashboard') 
             : redirect()->route('reservations.create');
     }
+    public function kontak() {
+        return view('kontak');
+    }
+    public function tentang() {
+        return view('tentang');
+    }
 }

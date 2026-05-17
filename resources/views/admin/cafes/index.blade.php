@@ -569,7 +569,7 @@
 
             <span class="nav-section">Sistem</span>
             <a href="{{ route('home') }}" class="nav-item">
-                <i class="fas fa-globe"></i> Lihat Website
+                <i class="fas fa-globe"></i> beranda
             </a>
         </nav>
 

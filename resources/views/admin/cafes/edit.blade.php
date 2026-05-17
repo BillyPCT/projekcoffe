@@ -838,16 +838,16 @@
             <a href="{{ route('admin.cafes.index') }}" class="nav-item active">
                 <i class="bi bi-building"></i> Kelola Cafe
             </a>
-            <a href="{{ route('admin.menus.index') }}" class="nav-item">
+            {{-- <a href="{{ route('admin.menus.index') }}" class="nav-item">
                 <i class="bi bi-menu-button-wide"></i> Kelola Menu
-            </a>
+            </a> --}}
             <a href="{{ route('admin.reservations.index') }}" class="nav-item">
                 <i class="bi bi-calendar-check"></i> Reservasi
             </a>
 
             <span class="nav-section-label">Sistem</span>
             <a href="{{ route('home') }}" class="nav-item">
-                <i class="bi bi-globe2"></i> Lihat Website
+                <i class="bi bi-globe2"></i> beranda
             </a>
         </nav>
 

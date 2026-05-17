@@ -1012,7 +1012,7 @@
 
             <span class="nav-section-label">Sistem</span>
             <a href="{{ route('home') }}" class="nav-item">
-                <i class="bi bi-globe2"></i> Lihat Website
+                <i class="bi bi-globe2"></i> beranda
             </a>
         </nav>
 
@@ -1237,35 +1237,53 @@
                                     </span>
                                 </td>
 
-                                <td data-label="Aksi">
-                                    @if($r->status === 'pending')
-                                        <div class="action-group">
-                                        {{-- Form Approve --}}
-                                        <form method="POST" action="{{ route('admin.reservations.update-status', $r) }}" onsubmit="return confirm('Approve reservasi ini?')">
-                                            @csrf
-                                            @method('PATCH')
-                                            <input type="hidden" name="status" value="approved">
-                                            <button type="submit" class="btn-action approve" title="Setujui">
-                                                <i class="bi bi-check-lg"></i> Approve
-                                            </button>
-                                        </form>
+                               <td data-label="Aksi">
+    <a href="{{ route('admin.reservations.show', $r->id) }}" 
+       class="btn-action" 
+       style="background:rgba(59,143,212,0.1);border-color:rgba(59,143,212,0.3);color:var(--blue);">
+        <i class="bi bi-eye"></i> Detail
+    </a>
 
-                                        {{-- Form Reject --}}
-                                        <form method="POST" action="{{ route('admin.reservations.update-status', $r) }}" onsubmit="return confirm('Tolak reservasi ini?')">
-                                            @csrf
-                                            @method('PATCH')
-                                            <input type="hidden" name="status" value="rejected">
-                                            <button type="submit" class="btn-action reject" title="Tolak">
-                                                <i class="bi bi-x-lg"></i> Reject
-                                            </button>
-                                        </form>                                      
-                                     </div>
-                                    @else
-                                        <span class="done-label">
-                                            <i class="bi bi-check2-circle"></i> Selesai
-                                        </span>
-                                    @endif
-                                </td>
+    @if($r->status === 'pending')
+        <div class="action-group">
+            {{-- Approve --}}
+            <form method="POST" action="{{ route('admin.reservations.update-status', $r) }}">
+                @csrf
+                @method('PATCH')
+                <input type="hidden" name="status" value="approved">
+                <button class="btn-action approve">
+                    <i class="bi bi-check-lg"></i> Approve
+                </button>
+            </form>
+
+            {{-- Reject --}}
+            <form method="POST" action="{{ route('admin.reservations.update-status', $r) }}">
+                @csrf
+                @method('PATCH')
+                <input type="hidden" name="status" value="rejected">
+                <button class="btn-action reject">
+                    <i class="bi bi-x-lg"></i> Reject
+                </button>
+            </form>
+        </div>
+
+    @elseif($r->status === 'approved')
+        <form method="POST" action="{{ route('admin.reservations.update-status', $r) }}">
+            @csrf
+            @method('PATCH')
+            <input type="hidden" name="status" value="completed">
+            <button class="btn-action" 
+                style="background:rgba(59,143,212,0.1);border-color:rgba(59,143,212,0.3);color:var(--blue);">
+                <i class="bi bi-flag"></i> Selesai
+            </button>
+        </form>
+
+    @else
+        <span class="done-label">
+            <i class="bi bi-check2-circle"></i> Selesai
+        </span>
+    @endif
+</td>
                             </tr>
                             @empty
                             <tr>

@@ -21,6 +21,9 @@ use App\Http\Controllers\Admin\ReservationController as AdminReservationControll
 
 // ─── PUBLIC ROUTES ─────────────────────────────────────────────
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('kontak', [HomeController::class, 'kontak'])->name('kontak');
+Route::get('tentang', [HomeController::class, 'tentang'])->name('tentang');
+
 
 // ─── AUTHENTICATION ROUTES (Laravel Breeze/Jetstream Compatible) ─
 // Pastikan file auth.php memiliki route logout dengan method POST
@@ -28,7 +31,9 @@ require __DIR__.'/auth.php';
 
 // ─── USER ROUTES (Authenticated Only) ──────────────────────────
 Route::middleware(['auth'])->group(function () {
-    
+    Route::post('/reservations/{reservation}/rate',
+    [ReservationController::class, 'rate']
+)->name('reservations.rate');
     // Dashboard User
     Route::get('/dashboard', [HomeController::class, 'dashboard'])->name('dashboard');
     
@@ -69,7 +74,8 @@ Route::middleware(['guest'])->group(function () {
 
 // ─── ADMIN ROUTES (Authenticated + Admin Role) ─────────────────
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    
+     
+
     // Admin Dashboard
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
@@ -94,7 +100,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // ─── RESERVATION MANAGEMENT (Admin) ────────────────────────
 // ─── RESERVATION MANAGEMENT (Admin) ────────────────────────
     Route::get('/reservations', [AdminReservationController::class, 'index'])->name('reservations.index');
-    Route::patch('/reservations/{reservation}/status', [AdminReservationController::class, 'updateStatus'])->name('reservations.update-status');    
+    Route::patch('/reservations/{reservation}/status', [AdminReservationController::class, 'updateStatus'])->name('reservations.update-status'); 
+    Route::get('/reservations/{reservation}', 
+    [AdminReservationController::class, 'show']
+)->name('reservations.show');   
     // ─── ADDITIONAL ADMIN ROUTES (Opsional) ────────────────────
     // Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
     // Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
